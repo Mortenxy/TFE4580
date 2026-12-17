@@ -1,0 +1,55 @@
+/* toggleSwitch.css — the toggle used by the settings menu. */
+
+.toggleSwitch {
+    --toggle-switch-track-width:  calc(5.2 * var(--interface-unit));
+    --toggle-switch-track-height: calc(2.8 * var(--interface-unit));
+    --toggle-switch-knob-size:    calc(2.0 * var(--interface-unit));
+    --toggle-switch-knob-offset:  calc(0.4 * var(--interface-unit));
+
+    position: relative;
+    display: inline-block;
+    width:  var(--toggle-switch-track-width);
+    height: var(--toggle-switch-track-height);
+    flex: 0 0 auto;
+    cursor: pointer;
+}
+.toggleSwitch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+.toggleSwitchTrack {
+    position: absolute;
+    inset: 0;
+    background-color: #6b1d1d;
+    border-radius: 999px;
+    transition: background-color 0.3s ease;
+    box-shadow:
+        inset 0 calc(0.1 * var(--interface-unit)) calc(0.3 * var(--interface-unit)) rgba(0, 0, 0, 0.5);
+}
+.toggleSwitchKnob {
+    position: absolute;
+    top:  var(--toggle-switch-knob-offset);
+    left: var(--toggle-switch-knob-offset);
+    width:  var(--toggle-switch-knob-size);
+    height: var(--toggle-switch-knob-size);
+    background-color: #f2f2f2;
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1),
+                background-color 0.3s ease;
+    box-shadow: 0 calc(0.2 * var(--interface-unit)) calc(0.4 * var(--interface-unit)) rgba(0, 0, 0, 0.4);
+}
+.toggleSwitch input:checked + .toggleSwitchTrack {
+    background-color: #1e8a3a;
+}
+.toggleSwitch input:checked + .toggleSwitchTrack + .toggleSwitchKnob {
+    transform: translateX(calc(
+        var(--toggle-switch-track-width)
+        - var(--toggle-switch-knob-size)
+        - 2 * var(--toggle-switch-knob-offset)
+    ));
+}
+.toggleSwitch:hover .toggleSwitchTrack {
+    filter: brightness(1.15);
+}

@@ -1,0 +1,60 @@
+/* foundation.css — the base properties. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --interface-scale-factor: 1.5;
+    --interface-unit: calc(1vmin * var(--interface-scale-factor));
+
+    --theme-accent-color-rgb:           142, 12, 177;
+    --theme-accent-color:               rgb(var(--theme-accent-color-rgb));
+
+    --theme-accent-highlight-color-rgb: 200, 0, 255;
+    --theme-accent-highlight-color:     rgb(var(--theme-accent-highlight-color-rgb));
+}
+
+html {
+    font-size: calc(1.5 * var(--interface-unit));
+}
+
+body {
+    width: 100%; height: 100%; overflow: hidden;
+    background-color: #1a1a24;
+    font-family: 'Courier New', Courier, monospace;
+    color: #ffffff;
+}
+
+.isHidden { display: none !important; }
+
+button {
+    background-color: var(--theme-accent-color);
+    color: white;
+    border: none;
+    border-radius: calc(0.4 * var(--interface-unit));
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+button:hover  { background-color: var(--theme-accent-highlight-color); color: #111; }
+button:active { transform: scale(0.95); }
+
+body.isLoading > *:not(#loadingMask) {
+    display: none !important;
+}
+#loadingMask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: #1a1a24;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 3vmin;
+    letter-spacing: 0.15em;
+    z-index: 9999;
+}
+body.isLoading #loadingMask {
+    display: flex !important;
+}

@@ -1,0 +1,213 @@
+/* birdhouseMenuScreen.css — the birdhouse hub. */
+
+#birdhouseMenuScreen {
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #1a1a24;
+    z-index: 450;
+}
+
+.birdhouseMenuInfoColumn {
+    position: absolute;
+    top: 50%;
+    left: calc(5 * var(--interface-unit));
+    transform: translateY(-50%);
+    width: 42%;
+    max-height: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--interface-unit));
+    overflow-y: auto;
+}
+.birdhouseMenuWelcomeText {
+    width: 100%;
+    color: #ffffff;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    letter-spacing: calc(0.05 * var(--interface-unit));
+    text-align: center;
+    margin: 0;
+}
+
+.birdhouseMenuVictoryMessage {
+    background: linear-gradient(135deg, #1e8a3a 0%, var(--theme-accent-color) 100%);
+    border-radius: calc(0.8 * var(--interface-unit));
+    padding: calc(2 * var(--interface-unit));
+    display: flex;
+    flex-direction: column;
+    gap: calc(0.8 * var(--interface-unit));
+    text-align: center;
+    box-shadow: 0 calc(0.6 * var(--interface-unit)) calc(2 * var(--interface-unit)) rgba(0, 0, 0, 0.5),
+                0 0 calc(2 * var(--interface-unit)) rgba(var(--theme-accent-color-rgb), 0.3);
+}
+.birdhouseMenuVictoryTitle {
+    font-size: 2.5rem;
+    color: #ffffff;
+    letter-spacing: calc(0.15 * var(--interface-unit));
+    line-height: 1;
+}
+.birdhouseMenuVictorySubtitle {
+    font-size: 1.3rem;
+    color: #ffffff;
+    font-weight: bold;
+}
+.birdhouseMenuVictoryHint {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.4;
+}
+
+.birdhouseMenuScoreCard {
+    background-color: #22222b;
+    border: calc(0.2 * var(--interface-unit)) solid var(--theme-accent-color);
+    border-radius: calc(0.55 * var(--interface-unit));
+    padding: calc(2 * var(--interface-unit));
+    display: flex;
+    flex-direction: column;
+    gap: calc(1.5 * var(--interface-unit));
+}
+.birdhouseMenuScoreTitle {
+    font-size: 1.5rem;
+    color: var(--theme-accent-highlight-color);
+    letter-spacing: calc(0.1 * var(--interface-unit));
+}
+.birdhouseMenuTotalScoreBlock {
+    display: flex;
+    flex-direction: column;
+    gap: calc(0.4 * var(--interface-unit));
+}
+.birdhouseMenuTotalScoreLabel {
+    font-size: 0.85rem;
+    color: #8a8a99;
+    text-transform: uppercase;
+    letter-spacing: calc(0.1 * var(--interface-unit));
+}
+.birdhouseMenuTotalScoreValue {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--theme-accent-highlight-color);
+    line-height: 1;
+}
+
+#birdhouseMenuSensorTutorialButton {
+    flex: 0 0 auto;
+    width: 100%;
+    height: calc(4.44 * var(--interface-unit));
+    font-size: 1.1rem;
+    letter-spacing: calc(0.05 * var(--interface-unit));
+    background-color: var(--theme-accent-color);
+    color: #ffffff;
+    border-radius: calc(0.4 * var(--interface-unit));
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+#birdhouseMenuSensorTutorialButton:hover  { background-color: var(--theme-accent-highlight-color); color: #111; }
+#birdhouseMenuSensorTutorialButton:active { transform: scale(0.96); }
+
+.birdhouseMenuIllustrationContainer {
+    --birdhouse-illustration-width: min(
+        calc(58 * var(--interface-unit)),
+        calc((53vw - 5 * var(--interface-unit)) / 1.2)
+    );
+    --birdhouse-illustration-scale-factor:    1.4;
+    --birdhouse-illustration-vertical-offset:
+        calc(var(--birdhouse-illustration-width) / 58 * -12);
+
+    position: absolute;
+    top: 15%;
+    right: 5%;
+    width: var(--birdhouse-illustration-width);
+    padding: calc(2 * var(--interface-unit));
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+.birdhouseMenuIllustrationContainer * {
+    --interface-unit: calc(var(--birdhouse-illustration-width) / 58);
+}
+
+#birdhouseMenuIllustrationImage {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--birdhouse-illustration-width);
+    height: auto;
+    transform:
+        translateX(-50%)
+        translateY(var(--birdhouse-illustration-vertical-offset))
+        scale(var(--birdhouse-illustration-scale-factor));
+    transform-origin: 50% 0;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    z-index: 0;
+}
+#birdhouseMenuBirdListContainer {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(1.2 * var(--interface-unit));
+    overflow-y: auto;
+    padding-right: calc(0.5 * var(--interface-unit));
+    padding-top: calc(5.94 * var(--interface-unit));
+}
+
+.birdhouseMenuBirdEntry {
+    display: flex;
+    align-items: center;
+    gap: calc(1.5 * var(--interface-unit));
+    padding: calc(1.2 * var(--interface-unit));
+}
+.birdhouseMenuBirdEntry img {
+    width: calc(8 * var(--interface-unit));
+    height: calc(8 * var(--interface-unit));
+    object-fit: contain;
+    flex: 0 0 auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: filter 0.4s ease;
+}
+.birdhouseMenuBirdEntry.isLocked img {
+    filter: brightness(0) drop-shadow(0 0 calc(0.55 * var(--interface-unit)) rgba(255, 255, 255, 0.75));
+}
+.birdhouseMenuBirdEntryInfo {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(0.3 * var(--interface-unit));
+}
+.birdhouseMenuBirdEntryName {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: calc(0.05 * var(--interface-unit));
+}
+.birdhouseMenuBirdEntryScore {
+    font-size: 0.9rem;
+    color: var(--theme-accent-highlight-color);
+}
+.birdhouseMenuBirdEntry.isLocked .birdhouseMenuBirdEntryScore {
+    color: #8a8a99;
+}
+.birdhouseMenuBirdEntryPlayButton {
+    flex: 0 0 auto;
+    padding: calc(0.8 * var(--interface-unit)) calc(1.8 * var(--interface-unit));
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: inherit;
+    letter-spacing: calc(0.05 * var(--interface-unit));
+    background-color: var(--theme-accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: calc(0.4 * var(--interface-unit));
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.birdhouseMenuBirdEntryPlayButton:hover  { background-color: var(--theme-accent-highlight-color); color: #111; }
+.birdhouseMenuBirdEntryPlayButton:active { transform: scale(0.96); }

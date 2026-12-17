@@ -1,0 +1,46 @@
+/* birdQuestScreen.css — bird quest screen layout. */
+
+#birdQuestScreen {
+    width: 100vw; height: 100vh;
+    position: relative;
+    --narrow-layout-panel-width:  50%;
+    --layout-transition-duration: 1.2s;
+    --layout-transition-easing:   cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+#birdQuestScreen.isUsingNarrowLayout .spectrumGraphCanvas,
+#birdQuestScreen.isUsingNarrowLayout .measurementDataPanel {
+    width: var(--narrow-layout-panel-width);
+}
+#birdQuestScreen.isUsingNarrowLayout .lightbulbPanel {
+    width: calc(90% - var(--narrow-layout-panel-width) - 4%);
+    height: 75%;
+}
+
+#birdQuestScreen.isSuppressingLayoutTransitions .spectrumGraphCanvas,
+#birdQuestScreen.isSuppressingLayoutTransitions .measurementDataPanel,
+#birdQuestScreen.isSuppressingLayoutTransitions .lightbulbPanel,
+#birdQuestScreen.isSuppressingLayoutTransitions .lightbulbPanelLift,
+#birdQuestScreen.isSuppressingLayoutTransitions .birdSprite {
+    transition: none !important;
+}
+
+#birdQuestScreen.isHidingDataPanelContent .measurementDataPanelInnerContent,
+#birdQuestScreen.isHidingDataPanelContent .postQuestInformationPanel {
+    visibility: hidden;
+}
+
+#birdQuestInstructionPanelBody {
+    white-space: pre-line;
+}
+
+.bottomRightScreenActionButton {
+    position: absolute;
+    bottom: 2.5%;
+    right: 5%;
+    width:  calc(14.0 * var(--interface-unit));
+    height: calc(4.44 * var(--interface-unit));
+    font-size: 1.15rem;
+    letter-spacing: calc(0.1 * var(--interface-unit));
+    z-index: 100;
+}

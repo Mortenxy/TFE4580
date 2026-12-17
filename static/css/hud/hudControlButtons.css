@@ -1,0 +1,129 @@
+/* hudControlButtons.css — the pause button and settings menu. */
+
+.hudPopupMenu {
+    position: absolute;
+    top:   calc(7.0 * var(--interface-unit));
+    right: calc(1.85 * var(--interface-unit));
+    width: calc(28 * var(--interface-unit));
+    background-color: #252538;
+    border: calc(0.2 * var(--interface-unit)) solid var(--theme-accent-color);
+    border-radius: calc(0.55 * var(--interface-unit));
+    padding: calc(1.85 * var(--interface-unit));
+    z-index: 459;
+    box-shadow: 0 calc(0.4 * var(--interface-unit)) calc(1.4 * var(--interface-unit)) rgba(0, 0, 0, 0.5);
+}
+
+#pauseToggleButton {
+    position: absolute;
+    top:   calc(1.85 * var(--interface-unit));
+    right: calc(6.45 * var(--interface-unit));
+    width:  calc(3.7 * var(--interface-unit));
+    height: calc(3.7 * var(--interface-unit));
+    z-index: 100;
+    padding: 0;
+    background-color: var(--theme-accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.1s ease;
+}
+#pauseToggleButton:not(:disabled):hover {
+    background-color: var(--theme-accent-highlight-color);
+    color: #111;
+}
+#pauseToggleButton:not(:disabled):active {
+    transform: scale(0.95);
+}
+#pauseToggleButton:disabled {
+    background-color: var(--theme-accent-color);
+    color: #ffffff;
+    cursor: default;
+    transform: none;
+}
+#pauseToggleButton svg {
+    width: 55%;
+    height: 55%;
+    display: block;
+    fill: currentColor;
+    pointer-events: none;
+}
+#pauseToggleButton .icon-play              { display: none; }
+#pauseToggleButton.isPaused .icon-pause    { display: none; }
+#pauseToggleButton.isPaused .icon-play     { display: block; }
+
+#settingsGearToggleButton {
+    position: absolute;
+    top:   calc(1.85 * var(--interface-unit));
+    right: calc(1.85 * var(--interface-unit));
+    width:  calc(3.7 * var(--interface-unit));
+    height: calc(3.7 * var(--interface-unit));
+    z-index: 460;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: calc(0.4 * var(--interface-unit));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+#settingsGearToggleButton:hover  { background: transparent; transform: scale(0.9); }
+#settingsGearToggleButton:active { transform: scale(0.85); }
+#settingsGearToggleButton img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    transform: rotate(0deg);
+    transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+#settingsGearToggleButton.isMenuOpen img { transform: rotate(180deg); }
+
+#settingsPopupMenu h3 { margin-bottom: calc(0.9 * var(--interface-unit)); }
+#settingsPopupMenu .settingsOptionRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(1.1 * var(--interface-unit));
+    margin-top: calc(1.3 * var(--interface-unit));
+}
+#settingsPopupMenu .settingsOptionRow label {
+    font-size: 0.9rem;
+    color: #ccc;
+    user-select: none;
+}
+
+#abandonQuestButton {
+    width: 100%;
+    margin-top: calc(1.5 * var(--interface-unit));
+    padding: calc(0.9 * var(--interface-unit)) calc(1.2 * var(--interface-unit));
+    font-size: 0.95rem;
+    font-weight: bold;
+    font-family: inherit;
+    letter-spacing: calc(0.05 * var(--interface-unit));
+    background-color: #7a1414;
+    color: #ffffff;
+    border: calc(0.15 * var(--interface-unit)) solid #ff5555;
+    border-radius: calc(0.4 * var(--interface-unit));
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+#abandonQuestButton:not(:disabled):hover  { background-color: #ff5555; color: #111; }
+#abandonQuestButton:not(:disabled):active { transform: scale(0.97); }
+#abandonQuestButton:disabled,
+#abandonQuestButton:disabled:hover,
+#abandonQuestButton:disabled:active {
+    background-color: #3a3a4a;
+    color: #6a6a7a;
+    border-color: #4a4a5a;
+    cursor: default;
+    opacity: 0.6;
+    transform: none;
+}

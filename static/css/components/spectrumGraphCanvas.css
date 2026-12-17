@@ -1,0 +1,12 @@
+/* spectrumGraphCanvas.css — the canvas for the graph. */
+
+.spectrumGraphCanvas {
+    position: absolute;
+    top: 15%; left: 5%;
+    width: 65%; height: 50%;
+    background-color: #111116;
+    border: calc(0.2 * var(--interface-unit)) solid #333;
+    border-radius: calc(0.55 * var(--interface-unit));
+    transition: width   1.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+                opacity 0.6s ease;
+}

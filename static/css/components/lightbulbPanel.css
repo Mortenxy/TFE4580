@@ -1,0 +1,175 @@
+/* lightbulbPanel.css — the lightbulb panel. */
+
+@property --lightbulb-glow-center-y-position {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 80%;
+}
+
+.lightbulbPanel {
+    --lightbulb-glow-color-rgb:              255, 255, 255;
+    --lightbulb-glow-vertical-fade-position: 80%;
+    --lightbulb-glow-center-x-position:      50%;
+    --lightbulb-glow-center-y-position:      80%;
+    --lightbulb-ambient-glow-radius:         50%;
+    --lightbulb-panel-vertical-offset:       0%;
+    --lightbulb-panel-scale-factor:          1;
+
+    position: absolute;
+    top: 15%; right: 5%;
+    width: 20%; height: 50%;
+    background-color: #111116;
+    border: calc(0.2 * var(--interface-unit)) solid #333;
+    border-radius: calc(0.55 * var(--interface-unit));
+    overflow: hidden;
+    isolation: isolate;
+
+    font-size: calc(1.1 * var(--interface-unit));
+
+    transition:
+        width  1.6s cubic-bezier(0.4, 0.0, 0.2, 1),
+        height 1.2s cubic-bezier(0.4, 0.0, 0.2, 1) 0.4s,
+        --lightbulb-glow-center-y-position 1.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.lightbulbPanelClip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.lightbulbPanelAmbientGlow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    mix-blend-mode: screen;
+    background: radial-gradient(
+        ellipse var(--lightbulb-ambient-glow-radius) var(--lightbulb-ambient-glow-radius)
+            at var(--lightbulb-glow-center-x-position) var(--lightbulb-glow-center-y-position),
+        rgba(var(--lightbulb-glow-color-rgb), 0.30) 0%,
+        rgba(var(--lightbulb-glow-color-rgb), 0.20) 25%,
+        rgba(var(--lightbulb-glow-color-rgb), 0.12) 50%,
+        rgba(var(--lightbulb-glow-color-rgb), 0.07) 75%,
+        rgba(var(--lightbulb-glow-color-rgb), 0.04) 100%
+    );
+}
+
+.lightbulbPanelLift {
+    position: absolute;
+    inset: 0;
+    transform: translateY(var(--lightbulb-panel-vertical-offset))
+               scale(var(--lightbulb-panel-scale-factor));
+    transform-origin: 50% 0;
+    transition: transform 1.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+    pointer-events: none;
+}
+.lightbulbPanelHangingAssembly {
+    position: absolute;
+    inset: 0;
+    transform: translateY(-115%);
+    transform-origin: 50% 0;
+    will-change: transform;
+    pointer-events: none;
+}
+.lightbulbPanelLayer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    pointer-events: none;
+}
+.lightbulbPanelLayer img {
+    display: block;
+    width: 85%;
+    max-height: 80%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.lightbulbPanelGlowLayer {
+    filter:
+        drop-shadow(0 0 0.8em rgba(var(--lightbulb-glow-color-rgb), 0.55))
+        drop-shadow(0 0 2.4em rgba(var(--lightbulb-glow-color-rgb), 0.32))
+        drop-shadow(0 0 6.0em rgba(var(--lightbulb-glow-color-rgb), 0.18));
+}
+.lightbulbPanelGlowLayer img {
+    -webkit-mask-image: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.06) calc(var(--lightbulb-glow-vertical-fade-position) * 0.45),
+        rgba(0, 0, 0, 0.40) calc(var(--lightbulb-glow-vertical-fade-position) * 0.78),
+        #000 var(--lightbulb-glow-vertical-fade-position));
+            mask-image: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.06) calc(var(--lightbulb-glow-vertical-fade-position) * 0.45),
+        rgba(0, 0, 0, 0.40) calc(var(--lightbulb-glow-vertical-fade-position) * 0.78),
+        #000 var(--lightbulb-glow-vertical-fade-position));
+    -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+}
+
+@keyframes bulb-drop {
+    0%   { transform: translateY(-115%); }
+    60%  { transform: translateY(1.5%);  }
+    76%  { transform: translateY(-1.0%); }
+    88%  { transform: translateY(0.4%);  }
+    100% { transform: translateY(0);     }
+}
+@keyframes bulb-swing {
+    0%   { transform: translateY(0) rotate(0deg);    }
+    25%  { transform: translateY(0) rotate(1.3deg);  }
+    75%  { transform: translateY(0) rotate(-1.3deg); }
+    100% { transform: translateY(0) rotate(0deg);    }
+}
+
+.lightbulbPanel.shouldPlayDropAnimation .lightbulbPanelHangingAssembly {
+    animation:
+        bulb-drop  1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards,
+        bulb-swing 5s   ease-in-out 1.5s infinite;
+}
+.lightbulbPanelGlowLayer {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.lightbulbPanel.shouldPlayDropAnimation .lightbulbPanelGlowLayer {
+    opacity: 1;
+    transition-delay: 1.5s;
+}
+.lightbulbPanel.shouldPlayDropAnimation .lightbulbPanelAmbientGlow {
+    opacity: 1;
+    transition-delay: 1.5s;
+}
+.lightbulbPanel.shouldResetLightbulbAnimation .lightbulbPanelGlowLayer,
+.lightbulbPanel.shouldResetLightbulbAnimation .lightbulbPanelAmbientGlow {
+    opacity: 0 !important;
+    transition: none !important;
+}
+.lightbulbPanel.isLightbulbSettled .lightbulbPanelHangingAssembly {
+    transform: translateY(0);
+}
+.lightbulbPanel.isLightbulbSettled .lightbulbPanelGlowLayer,
+.lightbulbPanel.isLightbulbSettled .lightbulbPanelAmbientGlow {
+    opacity: 1;
+}
+
+.lightbulbPanel.isLightbulbInBirdQuestPosition,
+.lightbulbPanel.isShowingLandedBird {
+    --lightbulb-panel-vertical-offset:  -14%;
+    --lightbulb-panel-scale-factor:     0.60;
+    --lightbulb-glow-center-y-position: 32%;
+}
+
+.lightbulbPanel.isShowingLandedBird.isFlyingOverInterface {
+    overflow: visible;
+    z-index: 400;
+}
+
+body.isPaused .lightbulbPanelHangingAssembly {
+    animation-play-state: paused;
+}

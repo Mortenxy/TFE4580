@@ -1,0 +1,42 @@
+/* postQuestInformationPanel.css — the information panel. */
+
+.postQuestInformationPanel {
+    display: none;
+    position: absolute;
+    inset: calc(1.5 * var(--interface-unit)) calc(1.5 * var(--interface-unit));
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    color: #e0e0e8;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding-right: calc(0.5 * var(--interface-unit));
+}
+.postQuestInformationPanel::-webkit-scrollbar {
+    display: none;
+}
+.postQuestInformationPanel h2 {
+    font-size: 1.3rem;
+    color: var(--theme-accent-highlight-color);
+    margin-bottom: calc(0.9 * var(--interface-unit));
+    letter-spacing: calc(0.05 * var(--interface-unit));
+}
+.postQuestInformationPanel p {
+    margin-bottom: calc(0.7 * var(--interface-unit));
+    color: #d0d0d8;
+}
+.postQuestInformationPanel p:last-child { margin-bottom: 0; }
+
+#birdQuestScreen.isShowingPostQuestInformationPanel .measurementDataPanelInnerContent {
+    display: none;
+}
+#birdQuestScreen.isShowingPostQuestInformationPanel .postQuestInformationPanel {
+    display: block;
+}
+#birdQuestScreen.isShowingPostQuestInformationPanel .spectrumGraphCanvas {
+    opacity: 0;
+    pointer-events: none;
+}
+#birdQuestScreen.isShowingPostQuestInformationPanel .measurementDataPanel {
+    top: 15%;
+}

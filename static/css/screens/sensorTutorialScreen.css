@@ -1,0 +1,21 @@
+/* sensorTutorial.css — the sensor tutorial screen layout. */
+
+#sensorTutorialScreen {
+    width: 100vw; height: 100vh;
+    position: relative;
+}
+
+#tooltipPopup {
+    position: fixed;
+    background: #0e0e18;
+    color: #e8e8f0;
+    border: calc(0.15 * var(--interface-unit)) solid var(--theme-accent-color);
+    padding: calc(0.6 * var(--interface-unit)) calc(0.9 * var(--interface-unit));
+    border-radius: calc(0.4 * var(--interface-unit));
+    font-size: 0.8rem;
+    line-height: 1.35;
+    max-width: calc(24 * var(--interface-unit));
+    pointer-events: none;
+    z-index: 5000;
+    box-shadow: 0 calc(0.4 * var(--interface-unit)) calc(1.2 * var(--interface-unit)) rgba(0, 0, 0, 0.6);
+}

@@ -1,0 +1,242 @@
+<!-- app.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forsvar Mørket</title>
+
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/static/css/foundation.css">
+    <link rel="stylesheet" href="/static/css/hud/toggleSwitch.css">
+    <link rel="stylesheet" href="/static/css/hud/connectionStatusPanel.css">
+    <link rel="stylesheet" href="/static/css/hud/hudControlButtons.css">
+    <link rel="stylesheet" href="/static/css/hud/levelCountdownTimer.css">
+    <link rel="stylesheet" href="/static/css/hud/currentScoreDisplay.css">
+    <link rel="stylesheet" href="/static/css/components/lightbulbPanel.css">
+    <link rel="stylesheet" href="/static/css/components/birdSprite.css">
+    <link rel="stylesheet" href="/static/css/components/birdDialogueBubble.css">
+    <link rel="stylesheet" href="/static/css/components/spectrumGraphCanvas.css">
+    <link rel="stylesheet" href="/static/css/components/measurementDataPanel.css">
+    <link rel="stylesheet" href="/static/css/components/postQuestInformationPanel.css">
+    <link rel="stylesheet" href="/static/css/components/quizPanel.css">
+    <link rel="stylesheet" href="/static/css/screens/startScreen.css">
+    <link rel="stylesheet" href="/static/css/screens/birdhouseMenuScreen.css">
+    <link rel="stylesheet" href="/static/css/screens/sensorTutorialScreen.css">
+    <link rel="stylesheet" href="/static/css/screens/birdQuestScreen.css">
+</head>
+<body class="isLoading">
+
+    <div id="loadingMask">laster inn&hellip;</div>
+
+    <div id="connectionStatusIndicator">
+        <span id="connectionStatusIndicatorLed"></span>
+    </div>
+
+    <div id="levelCountdownTimer" class="isHidden" aria-label="Tid igjen i level">
+        <img id="levelCountdownTimerIcon" src="/static/animation/Lucas/1.webp" alt="">
+        <div id="levelCountdownTimerTrack">
+            <div id="levelCountdownTimerFill"></div>
+        </div>
+    </div>
+
+    <button id="pauseToggleButton" class="isHidden" type="button" aria-label="Pause">
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6"  y="5" width="4" height="14" rx="1"/>
+            <rect x="14" y="5" width="4" height="14" rx="1"/>
+        </svg>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="9,5 9,19 19,12"/>
+        </svg>
+    </button>
+
+    <button id="settingsGearToggleButton" aria-label="Innstillinger">
+        <img src="/static/img/gear.webp" alt="Innstillinger">
+    </button>
+    <div id="settingsPopupMenu" class="hudPopupMenu isHidden">
+        <h3>Innstillinger</h3>
+        <div class="settingsOptionRow">
+            <label for="fullscreenToggleSwitch">Fullskjerm</label>
+            <label class="toggleSwitch" for="fullscreenToggleSwitch">
+                <input type="checkbox" id="fullscreenToggleSwitch">
+                <span class="toggleSwitchTrack"></span>
+                <span class="toggleSwitchKnob"></span>
+            </label>
+        </div>
+        <button id="abandonQuestButton" type="button">Avbryt oppdrag</button>
+    </div>
+
+    <div id="startScreen">
+        <div class="startScreenTitleRow">
+            <div class="startScreenTitleTextGroup">
+                <h1 class="startScreenGameTitle">Forsvar Mørket</h1>
+                <h2 class="startScreenGameSubtitle">&mdash; redd kjøttmeisen!</h2>
+            </div>
+            <img class="startScreenTitleIllustration" src="/static/img/DefaultBird.webp" alt="[IMG]">
+        </div>
+        <button id="startScreenBeginButton">START</button>
+    </div>
+
+    <div id="birdhouseMenuScreen" class="isHidden">
+        <div class="birdhouseMenuInfoColumn">
+            <div class="birdhouseMenuVictoryMessage isHidden" id="birdhouseMenuVictoryMessage">
+                <h1 class="birdhouseMenuVictoryTitle">Du vant!</h1>
+                <p class="birdhouseMenuVictorySubtitle">Du reddet alle fuglene!</p>
+                <p class="birdhouseMenuVictoryHint">
+                    Spill en av fuglene på nytt for å forbedre poengsummen din.
+                </p>
+            </div>
+
+            <div class="birdhouseMenuScoreCard">
+                <h2 class="birdhouseMenuScoreTitle">Velkommen til Forsvar Mørket!</h2>
+
+                <p class="birdhouseMenuWelcomeText">
+                    I spillet skal du hjelpe fuglene i fuglehuset. Bruk lyssensoren for å måle det lyset de etterspør. Klikk spillknappen til en av fuglene for å møte dem, eller trykk på knappen nedforbi for å lære om lyssensoren.
+                </p>
+
+                <div class="birdhouseMenuTotalScoreBlock">
+                    <span class="birdhouseMenuTotalScoreLabel">Poengscore</span>
+                    <span id="birdhouseMenuTotalScoreValue" class="birdhouseMenuTotalScoreValue">0</span>
+                </div>
+            </div>
+
+            <button id="birdhouseMenuSensorTutorialButton">Hvordan virker sensoren?</button>
+        </div>
+
+        <div class="birdhouseMenuIllustrationContainer">
+            <img id="birdhouseMenuIllustrationImage" src="/static/img/birdhouse.webp" alt="">
+            <div id="birdhouseMenuBirdListContainer"></div>
+        </div>
+    </div>
+
+    <div id="sensorTutorialScreen" class="isHidden">
+        <canvas id="sensorTutorialSpectrumGraphCanvas" class="spectrumGraphCanvas"></canvas>
+
+        <div id="sensorTutorialLightbulbPanel" class="lightbulbPanel">
+            <div class="lightbulbPanelAmbientGlow"></div>
+
+            <div class="lightbulbPanelClip">
+                <div class="lightbulbPanelLift">
+                    <div class="lightbulbPanelHangingAssembly">
+                        <div class="lightbulbPanelLayer lightbulbPanelGlowLayer">
+                            <img src="/static/img/lightbulb.webp" alt="">
+                        </div>
+                        <div class="lightbulbPanelLayer lightbulbPanelBaseLayer">
+                            <img src="/static/img/lightbulb.webp" alt="Lyspære">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="measurementDataPanel">
+            <div class="measurementDataPanelInnerContent">
+                <div class="measurementDataPanelBodyText">
+                    <strong>Mål lys!</strong><br>
+                    <span>Les av på grafen hvilke bølgelengder lyset inneholder.</span>
+                </div>
+
+                <div class="statisticCardGrid">
+                    <div class="statisticCard"
+                         data-tooltip="Bølgelengden der lyset har høyest intensitet. Dette er x-verdien til den lilla sirkelen på grafen.">
+                        <span class="statisticCardLabel">Toppbølgelengde</span>
+                        <span class="statisticCardValue peakWavelengthValue">&ndash; nm</span>
+                    </div>
+                    <div class="statisticCard"
+                         data-tooltip="Viser hvor sterk lysintensiteten er ved toppunktet. Dette er y-verdien til den lilla sirkelen på grafen.">
+                        <span class="statisticCardLabel">Toppintensitet</span>
+                        <span class="statisticCardValue peakIntensityValue">&ndash;</span>
+                    </div>
+                    <div class="statisticCard"
+                         data-tooltip="Et estimat på hvilken farge lyset har, basert på målingene fra sensoren.">
+                        <span class="statisticCardLabel">Farge</span>
+                        <span class="rgbSwatchRow">
+                            <span class="rgbColorSwatch"></span>
+                            <span class="statisticCardValue colorName">&ndash;</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="sensorTutorialCompleteButton" class="bottomRightScreenActionButton">Ferdig</button>
+    </div>
+
+    <div id="birdQuestScreen" class="isHidden">
+        <canvas id="birdQuestSpectrumGraphCanvas" class="spectrumGraphCanvas"></canvas>
+
+        <div id="birdQuestLightbulbPanel" class="lightbulbPanel isLightbulbSettled">
+
+            <div class="birdSprite" id="birdSprite">
+                <img src="/static/img/great tit.webp" alt="Fugl">
+            </div>
+
+            <div class="lightbulbPanelAmbientGlow"></div>
+
+            <div class="lightbulbPanelClip">
+                <div class="lightbulbPanelLift">
+                    <div class="lightbulbPanelHangingAssembly">
+                        <div class="lightbulbPanelLayer lightbulbPanelGlowLayer">
+                            <img src="/static/img/lightbulb.webp" alt="">
+                        </div>
+                        <div class="lightbulbPanelLayer lightbulbPanelBaseLayer">
+                            <img src="/static/img/lightbulb.webp" alt="Lyspære">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="birdDialogueBubble" id="birdDialogueBubble">
+            <span id="birdDialogueBubbleText"></span>
+            <div class="birdDialogueBubbleActions">
+                <button id="birdDialogueBubbleAdvanceButton" type="button">Neste</button>
+            </div>
+        </div>
+
+        <div class="measurementDataPanel">
+            <div class="measurementDataPanelInnerContent">
+                <div class="measurementDataPanelBodyText">
+                    <strong id="birdQuestInstructionPanelTitle">Hjelp fuglen.</strong><br>
+                    <span id="birdQuestInstructionPanelBody">Klikk på fuglen for å snakke med den.</span>
+                </div>
+
+                <button id="springTemperatureToggleButton" class="isHidden" type="button" aria-label="Bytt vårtemperatur">
+                    <span class="springTemperatureToggleLabel">Vår:</span>
+                    <span class="springTemperatureToggleValue">Varm</span>
+                </button>
+            </div>
+
+            <div class="postQuestInformationPanel">
+                <h2 id="birdQuestInformationPanelTitle"></h2>
+                <div id="birdQuestInformationPanelBody"></div>
+            </div>
+        </div>
+
+        <div id="currentScoreDisplay">
+            <span class="scoreLabel">Poeng:</span>
+            <span id="currentScoreValue">0</span>
+        </div>
+
+        <button id="birdQuestInformationPanelShowButton" class="isHidden bottomRightScreenActionButton">Info</button>
+        <button id="birdQuestInformationPanelAdvanceButton" class="isHidden bottomRightScreenActionButton">Til quiz</button>
+
+        <div id="postQuestQuizScreen">
+            <div class="postQuestQuizPanel">
+                <div class="postQuestQuizScoreRow">
+                    <span class="scoreLabel">Poeng:</span>
+                    <span id="postQuestQuizScoreValue">0</span>
+                </div>
+                <h2 class="postQuestQuizTitle">Flervalgsspørsmål</h2>
+                <p id="postQuestQuizIntroText"></p>
+                <p id="postQuestQuizQuestionText"></p>
+                <div id="postQuestQuizOptionsContainer"></div>
+                <div id="postQuestQuizAnswerFeedback" class="isHidden"></div>
+                <button id="postQuestQuizReturnToMenuButton" class="isHidden">Til menyen</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

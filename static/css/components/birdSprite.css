@@ -1,0 +1,66 @@
+/* birdSprite.css — the bird sprite animations. */
+
+.birdSprite {
+    --bird-flight-animation-duration: 2s;
+
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 55%;
+    transform: translate(calc(-50% - 100vw), calc(6% - 22vh));
+    opacity: 0;
+    cursor: pointer;
+}
+.birdSprite img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    transform: scale(var(--bird-sprite-scale-factor, 1));
+    transform-origin: 50% 50%;
+}
+
+.lightbulbPanel.isShowingLandedBird .birdSprite {
+    transform: translate(-50%, 6%);
+    opacity: 1;
+}
+
+@keyframes bird-shake {
+    0%   { transform: rotate(0deg);   }
+    15%  { transform: rotate(-6deg);  }
+    30%  { transform: rotate(6deg);   }
+    45%  { transform: rotate(-4deg);  }
+    60%  { transform: rotate(4deg);   }
+    75%  { transform: rotate(-2deg);  }
+    100% { transform: rotate(0deg);   }
+}
+.birdSprite.isShaking img {
+    animation: bird-shake 0.5s ease-in-out;
+}
+
+@keyframes bird-swoop {
+    0% {
+        transform: translate(calc(-50% - 100vw), calc(6% - 22vh));
+        opacity: 0;
+    }
+    8% {
+        transform: translate(calc(-50% - 82vw), calc(6% - 21vh));
+        opacity: 1;
+    }
+    24% { transform: translate(calc(-50% - 55vw), calc(6% - 17vh)); }
+    44% { transform: translate(calc(-50% - 30vw), calc(6% - 11vh)); }
+    62% {
+        transform: translate(calc(-50% - 12vw), calc(6% - 5vh));
+        animation-timing-function: ease-out;
+    }
+    75% {
+        transform: translate(-50%, 6%);
+        animation-timing-function: linear;
+    }
+    100% { transform: translate(-50%, 6%); }
+}
+
+.lightbulbPanel.isShowingLandedBird .birdSprite.isFlyingIn {
+    animation: bird-swoop var(--bird-flight-animation-duration, 2s) linear forwards;
+}

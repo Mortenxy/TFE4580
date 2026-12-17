@@ -1,0 +1,42 @@
+/* startScreen.css — the initial title screen. */
+
+#startScreen {
+    width: 100vw; height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.startScreenTitleRow {
+    display: flex;
+    align-items: center;
+    gap: calc(1.85 * var(--interface-unit));
+    margin-bottom: calc(3.7 * var(--interface-unit));
+}
+.startScreenTitleTextGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.startScreenGameTitle {
+    font-size: 3rem;
+    letter-spacing: calc(0.2 * var(--interface-unit));
+}
+.startScreenGameSubtitle {
+    font-size: 1.5rem;
+    letter-spacing: calc(0.1 * var(--interface-unit));
+    color: var(--theme-accent-color);
+    margin-top: calc(0.5 * var(--interface-unit));
+}
+.startScreenTitleIllustration {
+    width:  calc(18.5 * var(--interface-unit));
+    height: calc(18.5 * var(--interface-unit));
+    object-fit: contain;
+}
+#startScreenBeginButton {
+    width:  calc(18.5 * var(--interface-unit));
+    height: calc(5.55 * var(--interface-unit));
+    font-size: 1.5rem;
+    letter-spacing: calc(0.1 * var(--interface-unit));
+}

@@ -1,0 +1,22 @@
+/* currentScoreDisplay.css — the current score display. */
+
+#currentScoreDisplay {
+    position: fixed;
+    top: calc(5.5 * var(--interface-unit));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: calc(0.6 * var(--interface-unit));
+    font-size: 1rem;
+    color: var(--theme-accent-highlight-color);
+    font-weight: bold;
+    letter-spacing: calc(0.05 * var(--interface-unit));
+    z-index: 600;
+    user-select: none;
+    pointer-events: none;
+}
+#currentScoreDisplay .scoreLabel {
+    color: #8a8a99;
+    font-weight: normal;
+}
